@@ -1,0 +1,73 @@
+# OpenClaw Orchestrator Configuration Example
+# Copy and adapt to your needs
+
+orchestrator:
+  # Maximum concurrent sub-agents
+  max_concurrent_agents: 5
+  
+  # Default timeout for spawned tasks (seconds)
+  default_timeout: 1800  # 30 minutes
+  
+  # Cleanup interval (seconds)
+  cleanup_interval: 300  # 5 minutes
+
+models:
+  primary:
+    id: "anthropic/claude-sonnet-4-5"
+    use_for:
+      - content_generation
+      - data_processing
+      - search_and_analysis
+      - documentation
+    max_timeout: 600  # 10 minutes
+    
+  complex:
+    id: "anthropic/claude-opus-4-6"
+    use_for:
+      - code_changes
+      - debugging
+      - refactoring
+      - security_audit
+      - architecture
+    max_timeout: 7200  # 2 hours
+    
+  fallback:
+    id: "anthropic/claude-codex"
+    use_for:
+      - general_tasks
+      - simple_queries
+    max_timeout: 600
+
+thresholds:
+  # Tasks shorter than this: execute directly (seconds)
+  direct_execution_max: 10
+  
+  # Tasks longer than this: use complex model (seconds)
+  complex_task_min: 300
+
+protection_mode:
+  # Budget settings
+  weekly_budget: 625
+  activation_threshold_percent: 50
+  urgent_threshold_percent: 80
+  
+  # When active
+  force_model: "anthropic/claude-sonnet-4-5"
+  allow_override_for_critical: true
+  
+  # Reset schedule
+  reset_day: "monday"
+  reset_hour: 21
+  timezone: "Europe/Paris"
+
+labels:
+  # Require descriptive labels
+  require_labels: true
+  # Minimum label length
+  min_length: 5
+  # Bad labels (will warn)
+  blacklist:
+    - "task"
+    - "task1"
+    - "test"
+    - "tmp"
